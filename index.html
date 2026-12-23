@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wanatsanan Seemuang (Ja) | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --text: #f7f2f2;
+    --muted: rgba(247, 242, 242, 0.74);
+    --dim: rgba(247, 242, 242, 0.5);
+    --accent: #e8a3ad;
+    --accent-strong: #b8364b;
+    --glass-bg: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.05));
+    --glass-border: rgba(255,255,255,0.3);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Prompt', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--text);
+    min-height: 100vh;
+    background: #1a1214;
+    overflow-x: hidden;
+  }
+  a { color: var(--text); text-decoration: none; }
+  a:hover { text-decoration: none; }
+  img, video { max-width: 100%; }
+  h1, h2, h3 { font-weight: 500; line-height: 1.3; }
+
+  /* Ambient background */
+  .bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: radial-gradient(ellipse at top, #3a1a22, #1a1214 70%); }
+  .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.8; will-change: transform; }
+  .orb.a { width: 52vw; height: 52vw; background: radial-gradient(circle, #9b2c3f 0%, transparent 70%); top: -18vw; left: -12vw; animation: float1 22s ease-in-out infinite alternate; }
+  .orb.b { width: 46vw; height: 46vw; background: radial-gradient(circle, #e08d9b 0%, transparent 70%); bottom: -16vw; right: -12vw; animation: float2 26s ease-in-out infinite alternate; }
+  .orb.c { width: 36vw; height: 36vw; background: radial-gradient(circle, #5a4256 0%, transparent 70%); top: 38%; left: 40%; animation: float3 30s ease-in-out infinite alternate; }
+  @keyframes float1 { to { transform: translate(8vw, 6vw) scale(1.12); } }
+  @keyframes float2 { to { transform: translate(-7vw, -5vw) scale(1.08); } }
+  @keyframes float3 { to { transform: translate(-6vw, 7vw) scale(0.92); } }
+
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 56px 0; }
+  .eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.22em; color: var(--accent); margin-bottom: 10px; font-weight: 500; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2rem); margin-bottom: 10px; }
+  .lead { color: var(--muted); max-width: 680px; font-size: 1rem; }
+
+  /* Liquid glass surfaces */
+  .glass {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    box-shadow: 0 14px 44px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -1px 0 rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .glass::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,0.2) 0%, transparent 32%, transparent 68%, rgba(255,255,255,0.1) 100%);
+  }
+
+  /* Cursor effect: only on the Experience cards */
+  .fx { position: relative; overflow: hidden; transform: perspective(900px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease; }
+  .fx::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+    background: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.26), transparent 70%);
+    opacity: 0; transition: opacity .35s ease;
+  }
+  .fx.hot::after { opacity: 1; }
+  .fx.hot { box-shadow: 0 22px 56px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.5); }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 11px 20px; border-radius: 999px;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 8px 24px rgba(0,0,0,0.22);
+    font-size: 0.92rem; transition: transform .25s ease, background .25s ease;
+    word-break: break-all;
+  }
+  .pill:hover { transform: translateY(-2px); background: linear-gradient(135deg, rgba(255,255,255,0.34), rgba(255,255,255,0.1)); }
+  .pill.primary {
+    background: linear-gradient(135deg, #d0485e, #8e1f31);
+    border-color: rgba(255,255,255,0.35);
+    font-weight: 500; font-size: 1rem; padding: 14px 28px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 12px 30px rgba(142,31,49,0.5);
+  }
+  .pill.primary:hover { background: linear-gradient(135deg, #e0586e, #a52a40); }
+
+  /* Header */
+  header { padding: 40px 0 16px; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .brand { font-size: clamp(2.2rem, 7vw, 4.2rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+  .brand small { display: block; font-size: clamp(0.85rem, 2.5vw, 0.95rem); font-weight: 300; color: var(--muted); letter-spacing: 0.02em; margin-top: 10px; }
+  .contact-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+
+  /* About (first draft layout) */
+  .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 26px; align-items: stretch; }
+  .about-photo { padding: 0; }
+  .about-photo img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; object-position: center top; display: block; }
+  .info-card { padding: 36px; }
+  .info-card h3 { font-size: 1.05rem; color: var(--accent); margin: 24px 0 10px; font-weight: 500; }
+  .info-card h3:first-child { margin-top: 0; }
+  .info-row { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 0.93rem; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { font-weight: 400; color: var(--dim); }
+  .summary { font-size: 0.98rem; color: var(--muted); margin-top: 0; }
+
+  /* Tools */
+  .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 8px; }
+  .tool { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 20px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22); font-size: 0.88rem; }
+  .tool-ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,0.14); flex: none; overflow: hidden; }
+  .tool-ico img { width: 20px; height: 20px; filter: invert(1) brightness(1.2); }
+  .tool-ico span { font-weight: 600; font-size: 0.8rem; }
+  .tool-group { margin-top: 22px; }
+  .tool-group h4 { font-size: 0.85rem; color: var(--dim); font-weight: 400; margin-bottom: 8px; letter-spacing: 0.04em; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 38px; margin-top: 24px; }
+  .timeline::before { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(to bottom, var(--accent), rgba(255,255,255,0.08)); border-radius: 2px; }
+  .tl-item { position: relative; margin-bottom: 18px; }
+  .tl-item::before { content: ""; position: absolute; left: -33px; top: 30px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(232,163,173,0.22), 0 0 18px rgba(232,163,173,0.6); }
+  .tl-card { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 24px 28px; align-items: center; }
+  .tl-date { font-size: 0.85rem; color: var(--dim); }
+  .tl-card h3 { font-size: 1.12rem; margin-bottom: 2px; }
+  .tl-card p { font-size: 0.9rem; color: var(--muted); }
+  .tl-card .arrow { display: inline-block; transition: transform .25s; }
+  .tl-card:hover .arrow { transform: translateX(6px); }
+
+  /* Projects */
+  .project { padding: 40px; margin-bottom: 36px; scroll-margin-top: 24px; }
+  .project-head h2 { font-size: clamp(1.5rem, 4vw, 1.85rem); margin-bottom: 4px; }
+  .project-meta { color: var(--dim); font-size: 0.92rem; margin-bottom: 18px; }
+  .project-summary { color: var(--muted); max-width: 760px; margin-bottom: 26px; }
+  .sub-title { font-size: 1.05rem; font-weight: 500; color: var(--accent); margin: 30px 0 14px; }
+  .achievements { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 8px; }
+  .ach { padding: 18px 20px; border-radius: 22px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22); }
+  .ach strong { display: block; font-size: 1.5rem; font-weight: 500; line-height: 1.2; }
+  .ach span { font-size: 0.8rem; color: var(--muted); }
+
+  /* Equal square frames: image shown in full (contain) over a blurred copy of itself */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; align-items: start; }
+  .item { display: block; }
+  .frame {
+    position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden;
+    border-radius: 22px; background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.18);
+    cursor: zoom-in; padding: 0; display: block;
+  }
+  .frame::before {
+    content: ""; position: absolute; inset: -24px;
+    background: var(--src) center / cover no-repeat;
+    filter: blur(22px) saturate(1.2); opacity: .55;
+  }
+  .frame img, .frame video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; display: block;
+  }
+  .caption { font-size: 0.8rem; color: var(--muted); padding: 10px 4px 0; }
+  .link-btn {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-top: 10px; padding: 10px 14px; border-radius: 16px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+    font-size: 0.85rem; transition: background .25s;
+  }
+  .link-btn:hover { background: rgba(255,255,255,0.2); }
+
+  .profile-embed { display: flex; justify-content: center; margin: 4px 0 10px; overflow-x: auto; }
+  .link-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; border-radius: 24px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22); }
+  .link-card b { font-weight: 500; display: block; }
+  .link-card small { color: var(--muted); }
+
+  .stats { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 4px; }
+  .stat { padding: 18px 24px; border-radius: 22px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); min-width: 150px; flex: 1 1 150px; }
+  .stat strong { display: block; font-size: 1.6rem; font-weight: 500; }
+  .stat span { font-size: 0.82rem; color: var(--muted); }
+
+  .resp { list-style: none; display: grid; gap: 10px; }
+  .resp li { position: relative; padding-left: 22px; color: var(--muted); font-size: 0.95rem; }
+  .resp li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-strong)); box-shadow: 0 0 10px rgba(232,163,173,0.6); }
+
+  /* Lightbox popup */
+  .lightbox { position: fixed; inset: 0; background: rgba(12,6,9,0.6); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+  .lightbox.open { display: flex; animation: fadeIn .25s ease; }
+  .lb-box { position: relative; padding: 14px; border-radius: 28px; width: min(92vw, 560px); max-height: 92vh; display: flex; flex-direction: column; gap: 12px; }
+  .lb-media { width: 100%; max-height: 74vh; display: flex; align-items: center; justify-content: center; }
+  .lb-media img, .lb-media video { max-width: 100%; max-height: 74vh; width: auto; height: auto; border-radius: 18px; display: block; background: rgba(0,0,0,0.3); }
+  .lb-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .lb-foot span { font-size: 0.85rem; color: var(--muted); }
+  .lb-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.18); color: var(--text); font-size: 1.1rem; cursor: pointer; font-family: inherit; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Scroll reveal (translate property, no clash with the card effect) */
+  .js .reveal { opacity: 0; translate: 0 26px; transition: opacity .8s ease, translate .8s cubic-bezier(.2,.7,.2,1); }
+  .js .reveal.in { opacity: 1; translate: 0 0; }
+
+  /* Bottom CTA */
+  .cta-block { padding: 48px 36px; text-align: center; margin-top: 20px; }
+  .cta-block h2 { font-size: clamp(1.7rem, 5vw, 2.2rem); margin-bottom: 8px; }
+  .cta-block p { color: var(--muted); margin-bottom: 30px; }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  footer { text-align: center; padding: 36px 0 50px; font-size: 0.85rem; color: var(--dim); }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-photo img { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 720px) {
+    section { padding: 44px 0; }
+    .tl-card { grid-template-columns: 1fr; gap: 6px; padding: 20px; }
+    .timeline { padding-left: 30px; }
+    .timeline::before { left: 6px; }
+    .tl-item::before { left: -27px; }
+    .project { padding: 22px; border-radius: 24px; }
+    .info-card { padding: 24px; }
+    .info-row { grid-template-columns: 1fr; gap: 2px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .frame { border-radius: 18px; }
+    .cta-block { padding: 34px 20px; }
+    .pill.primary { padding: 13px 22px; }
+    .top-actions .pill { width: 100%; justify-content: center; }
+    .contact-row .pill { width: 100%; justify-content: center; }
+  }
+  @media (max-width: 420px) {
+    .grid { grid-template-columns: 1fr; }
+    .container { padding: 0 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orb { animation: none; }
+    .fx { transform: none; }
+    .js .reveal { transition: none; opacity: 1; translate: none; }
+  }
+  @media (hover: none) {
+    .fx::after { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <div class="top-bar">
+      <h1 class="brand">Portfolio<small>Wanatsanan Seemuang (Ja), Marketing</small></h1>
+      <div class="top-actions">
+        <a class="pill primary" href="resume.pdf" target="_blank" rel="noopener">Open Resume</a>
+      </div>
+    </div>
+    <div class="contact-row">
+      <a class="pill" href="tel:+66656218637">065-621-8637</a>
+      <a class="pill" href="mailto:wanatsanan.see@gmail.com">wanatsanan.see@gmail.com</a>
+      <a class="pill" href="https://www.facebook.com/nu.num.3150" target="_blank" rel="noopener">Facebook</a>
+      <a class="pill" href="https://www.tiktok.com/@wanat.com" target="_blank" rel="noopener">TikTok @wanat.com</a>
+    </div>
+  </header>
+
+  <!-- Personal information -->
+  <section id="about">
+    <div class="reveal">
+      <p class="eyebrow">About</p>
+      <h2>Personal Information</h2>
+    </div>
+    <div class="about-grid" style="margin-top:26px;">
+      <div class="glass about-photo reveal">
+        <img src="profile.jpg" alt="Wanatsanan Seemuang">
+      </div>
+      <div class="glass info-card reveal">
+        <p class="summary">Information Science student with experience in branding, content creation, digital marketing, and recruitment. Skilled in content planning, creative production, and social media management.</p>
+
+        <h3>Profile</h3>
+        <div class="info-row"><b>Full name</b><span>Wanatsanan Seemuang</span></div>
+        <div class="info-row"><b>Nickname</b><span>Ja</span></div>
+        <div class="info-row"><b>Age</b><span>22</span></div>
+
+        <h3>Education</h3>
+        <div class="info-row"><b>Khon Kaen University</b><span>Bachelor of Information Science, 2023-2027</span></div>
+
+        <h3>Awards</h3>
+        <div class="info-row"><b>2026</b><span>Gold Medal, Show &amp; Share Academic Forum</span></div>
+        <div class="info-row"><b>2025</b><span>Outstanding Student Award, Faculty of Humanities and Social Sciences</span></div>
+        <div class="info-row"><b>2024</b><span>Outstanding Student Activity Award, Student Organization</span></div>
+
+        <h3>Languages</h3>
+        <div class="info-row"><b>Thai</b><span>Native</span></div>
+        <div class="info-row"><b>English</b><span>Intermediate</span></div>
+      </div>
+    </div>
+
+    <!-- Tools -->
+    <div class="glass info-card reveal" style="margin-top:26px;">
+      <h3 style="margin-top:0;">Tools I Use</h3>
+      <div class="tool-group">
+        <h4>CREATIVE</h4>
+        <div class="tools">
+          <div class="tool"><div class="tool-ico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/adobephotoshop.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Ps'}))"></div>Photoshop</div>
+          <div class="tool"><div class="tool-ico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/canva.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Cv'}))"></div>Canva</div>
+          <div class="tool"><div class="tool-ico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/capcut.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'CC'}))"></div>CapCut</div>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h4>OFFICE AND DATA</h4>
+        <div class="tools">
+          <div class="tool"><div class="tool-ico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/microsoftpowerpoint.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'P'}))"></div>PowerPoint</div>
+          <div class="tool"><div class="tool-ico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/microsoftword.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'W'}))"></div>Word</div>
+          <div class="tool"><div class="tool-ico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/microsoftexcel.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'X'}))"></div>Excel</div>
+          <div class="tool"><div class="tool-ico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/microsoftoutlook.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'O'}))"></div>Outlook</div>
+          <div class="tool"><div class="tool-ico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/googledocs.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Gd'}))"></div>Google Docs</div>
+          <div class="tool"><div class="tool-ico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/googlesheets.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Gs'}))"></div>Google Sheets</div>
+          <div class="tool"><div class="tool-ico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/powerbi.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'BI'}))"></div>Power BI</div>
+          <div class="tool"><div class="tool-ico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/looker.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'LS'}))"></div>Looker Studio</div>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h4>AI</h4>
+        <div class="tools">
+          <div class="tool"><div class="tool-ico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/openai.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'GPT'}))"></div>ChatGPT</div>
+          <div class="tool"><div class="tool-ico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/anthropic.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'C'}))"></div>Claude</div>
+          <div class="tool"><div class="tool-ico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/googlegemini.svg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Ge'}))"></div>Gemini</div>
+          <div class="tool"><div class="tool-ico"><span>NL</span></div>NotebookLM</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section id="timeline">
+    <div class="reveal">
+      <p class="eyebrow">Timeline</p>
+      <h2>Experience</h2>
+      <p class="lead">Select an entry to explore the work in detail.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <a class="glass fx tl-card" href="#mfec">
+          <div class="tl-date">Apr 2026 - Oct 2026</div>
+          <div><h3>Talent Acquisition Marketing Intern <span class="arrow">&rarr;</span></h3><p>MFEC Public Company Limited</p></div>
+        </a>
+      </div>
+      <div class="tl-item reveal">
+        <a class="glass fx tl-card" href="#wanat">
+          <div class="tl-date">May 2021 - Present</div>
+          <div><h3>Content Creator, @wanat.com <span class="arrow">&rarr;</span></h3><p>TikTok, 11.7K followers</p></div>
+        </a>
+      </div>
+      <div class="tl-item reveal">
+        <a class="glass fx tl-card" href="#mobilib">
+          <div class="tl-date">Oct 2024 - Sep 2025</div>
+          <div><h3>Marketing Research Analyst <span class="arrow">&rarr;</span></h3><p>MobiLib 4 Gen, iSchool KKU</p></div>
+        </a>
+      </div>
+      <div class="tl-item reveal">
+        <a class="glass fx tl-card" href="#kickoff">
+          <div class="tl-date">Oct 2024 - Sep 2025</div>
+          <div><h3>Head of Marketing <span class="arrow">&rarr;</span></h3><p>Kickoff 2024, iSchool KKU</p></div>
+        </a>
+      </div>
+      <div class="tl-item reveal">
+        <a class="glass fx tl-card" href="#kku">
+          <div class="tl-date">Apr 2023 - Mar 2024</div>
+          <div><h3>Student Technology Committee <span class="arrow">&rarr;</span></h3><p>KKU Student Organization</p></div>
+        </a>
+      </div>
+      <div class="tl-item reveal">
+        <a class="glass fx tl-card" href="#huso">
+          <div class="tl-date">Aug 2023 - Apr 2026</div>
+          <div><h3>Admin and Graphic Designer <span class="arrow">&rarr;</span></h3><p>Huso Photo Club, KKU</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MFEC -->
+  <section style="padding-top:20px;">
+    <article class="glass project reveal" id="mfec">
+      <div class="project-head">
+        <p class="eyebrow">MFEC Public Company Limited</p>
+        <h2>Talent Acquisition Marketing Intern</h2>
+        <div class="project-meta">Apr 2026 - Oct 2026</div>
+      </div>
+      <p class="project-summary">Planned and produced end-to-end employer branding content, from content calendars and creative ideas to captions, graphic design, photography, and video editing. Worked with the CASC team to strengthen brand awareness on social media.</p>
+
+      <div class="achievements">
+        <div class="ach"><strong>19</strong><span>Employer branding posts created</span></div>
+        <div class="ach"><strong>15,228</strong><span>Engagements on the top post</span></div>
+        <div class="ach"><strong>10 to 50</strong><span>Daily internship applications</span></div>
+        <div class="ach"><strong>291 / 19</strong><span>Candidates screened / positions filled</span></div>
+      </div>
+
+      <h3 class="sub-title">Short-form content</h3>
+      <div class="grid">
+        <div class="item">
+          <button class="frame" style="--src:url('assets/mfec-01.png')" data-lb="img" data-src="assets/mfec-01.png" data-link="https://www.tiktok.com/@mfec_/video/7634530864679931157"><img src="assets/mfec-01.png" alt="MFEC TikTok video cover" loading="lazy"></button>
+          <a class="link-btn" href="https://www.tiktok.com/@mfec_/video/7634530864679931157" target="_blank" rel="noopener"><span>Watch on TikTok</span><span>&rarr;</span></a>
+        </div>
+        <div class="item">
+          <button class="frame" style="--src:url('assets/mfec-02.png')" data-lb="img" data-src="assets/mfec-02.png"><img src="assets/mfec-02.png" alt="MFEC TikTok photo post" loading="lazy"></button>
+          <a class="link-btn" href="https://www.tiktok.com/@mfec_/photo/7671193701246455057" target="_blank" rel="noopener"><span>View on TikTok</span><span>&rarr;</span></a>
+        </div>
+        <div class="item">
+          <button class="frame" style="--src:url('assets/mfec-03.png')" data-lb="video" data-src="assets/videos/mfec-oasis.mp4" data-link="https://www.tiktok.com/@mfec_/video/7667880881683549447"><video src="assets/videos/mfec-oasis.mp4" poster="assets/mfec-03.png" muted loop playsinline preload="metadata" class="auto"></video></button>
+          <a class="link-btn" href="https://www.tiktok.com/@mfec_/video/7667880881683549447" target="_blank" rel="noopener"><span>Watch on TikTok</span><span>&rarr;</span></a>
+        </div>
+        <div class="item">
+          <button class="frame" style="--src:url('assets/mfec-group-poster.jpg')" data-lb="video" data-src="assets/videos/mfec-group.mp4" data-link="https://www.tiktok.com/@mfec_/video/7628101554846977301"><video src="assets/videos/mfec-group.mp4" poster="assets/mfec-group-poster.jpg" muted loop playsinline preload="metadata" class="auto"></video></button>
+          <a class="link-btn" href="https://www.tiktok.com/@mfec_/video/7628101554846977301" target="_blank" rel="noopener"><span>Watch on TikTok</span><span>&rarr;</span></a>
+        </div>
+      </div>
+
+      <h3 class="sub-title">Channels</h3>
+      <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+        <a class="link-card" href="https://www.tiktok.com/@mfec_" target="_blank" rel="noopener"><div><b>TikTok @mfec_</b><small>Official channel</small></div><span>&rarr;</span></a>
+        <a class="link-card" href="https://www.instagram.com/lifeatmfec/" target="_blank" rel="noopener"><div><b>Instagram lifeatmfec</b><small>Life at MFEC</small></div><span>&rarr;</span></a>
+      </div>
+
+      <h3 class="sub-title">Responsibilities</h3>
+      <ul class="resp">
+        <li>Planned quarterly content calendars and produced branded content across TikTok and Instagram.</li>
+        <li>Developed creative concepts, storyboards, captions, and cover designs for short-form videos.</li>
+        <li>Hosted on camera and handled filming, editing, and final delivery of video content.</li>
+        <li>Managed recruitment for 28 IT and non-IT positions, screening 291 candidates.</li>
+        <li>Led planning for MFEC Intern Showcase 2026, including event concept, budget, and activities.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- wanat -->
+  <section style="padding-top:0;">
+    <article class="glass project reveal" id="wanat">
+      <div class="project-head">
+        <p class="eyebrow">Independent Creator</p>
+        <h2>Content Creator, @wanat.com</h2>
+        <div class="project-meta">May 2021 - Present</div>
+      </div>
+      <p class="project-summary">A lifestyle channel on TikTok covering internship tips, job interview advice, and product showcases. I own every stage of production, from ideation and filming to editing and brand partnerships.</p>
+
+      <div class="stats">
+        <div class="stat"><strong>11.7K</strong><span>Followers</span></div>
+        <div class="stat"><strong>1.8M</strong><span>Total video views</span></div>
+        <div class="stat"><strong>4.2K</strong><span>Live stream views</span></div>
+      </div>
+
+      <h3 class="sub-title">Featured content</h3>
+      <div class="grid">
+        <div class="item">
+          <button class="frame" style="--src:url('assets/wanat-cover-1.jpg')" data-lb="video" data-src="assets/videos/wanat-showcase.mp4" data-link="https://www.tiktok.com/@wanat.com/video/7703187307251158280"><video src="assets/videos/wanat-showcase.mp4" poster="assets/wanat-cover-1.jpg" muted loop playsinline preload="metadata" class="auto"></video></button>
+          <a class="link-btn" href="https://www.tiktok.com/@wanat.com/video/7703187307251158280" target="_blank" rel="noopener"><span>Watch on TikTok</span><span>&rarr;</span></a>
+        </div>
+        <div class="item">
+          <button class="frame" style="--src:url('assets/wanat-cover-2.jpg')" data-lb="img" data-src="assets/wanat-cover-2.jpg"><img src="assets/wanat-cover-2.jpg" alt="wanat.com photo post" loading="lazy"></button>
+          <a class="link-btn" href="https://www.tiktok.com/@wanat.com/photo/7637820523610787092" target="_blank" rel="noopener"><span>View on TikTok</span><span>&rarr;</span></a>
+        </div>
+        <div class="item">
+          <button class="frame" style="--src:url('assets/wanat-cover-3.jpg')" data-lb="video" data-src="assets/videos/wanat-tip.mp4" data-link="https://vt.tiktok.com/ZSG3xjks2/"><video src="assets/videos/wanat-tip.mp4" poster="assets/wanat-cover-3.jpg" muted loop playsinline preload="metadata" class="auto"></video></button>
+          <a class="link-btn" href="https://vt.tiktok.com/ZSG3xjks2/" target="_blank" rel="noopener"><span>Watch on TikTok</span><span>&rarr;</span></a>
+        </div>
+      </div>
+
+      <h3 class="sub-title">Channel</h3>
+      <div class="profile-embed">
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@wanat.com" data-unique-id="wanat.com" data-embed-type="creator" style="max-width: 780px; min-width: 288px;">
+          <section><a target="_blank" href="https://www.tiktok.com/@wanat.com?refer=creator_embed">@wanat.com</a></section>
+        </blockquote>
+      </div>
+
+      <h3 class="sub-title">Responsibilities</h3>
+      <ul class="resp">
+        <li>Own all content for the channel, from concept development to filming and editing.</li>
+        <li>Create data-driven short-form content that reached 1.8M views.</li>
+        <li>Host interactive live streams for the community, reaching 4.2K views.</li>
+        <li>Secure and deliver sponsored content and advertising for brand partners.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- MobiLib -->
+  <section style="padding-top:0;">
+    <article class="glass project reveal" id="mobilib">
+      <div class="project-head">
+        <p class="eyebrow">MobiLib 4 Gen, iSchool KKU</p>
+        <h2>Marketing Research Analyst</h2>
+        <div class="project-meta">Oct 2024 - Sep 2025</div>
+      </div>
+      <p class="project-summary">Researched market trends and analyzed social media data for a simulated social enterprise, turning findings into content direction for the team.</p>
+
+      <div class="stats">
+        <div class="stat"><strong>+52.9%</strong><span>TikTok followers</span></div>
+        <div class="stat"><strong>+27.4%</strong><span>Instagram followers</span></div>
+      </div>
+
+      <h3 class="sub-title">Research</h3>
+      <div class="grid">
+        <div class="item"><button class="frame" style="--src:url('assets/mobilib-bmc.png')" data-lb="img" data-src="assets/mobilib-bmc.png"><img src="assets/mobilib-bmc.png" alt="Business Model Canvas" loading="lazy"></button><div class="caption">Business Model Canvas</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/wanat-audience.png')" data-lb="img" data-src="assets/wanat-audience.png"><img src="assets/wanat-audience.png" alt="Audience analysis" loading="lazy"></button><div class="caption">Audience analysis</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/wanat-engagement.png')" data-lb="img" data-src="assets/wanat-engagement.png"><img src="assets/wanat-engagement.png" alt="Engagement analysis" loading="lazy"></button><div class="caption">Engagement analysis</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/mobilib-posting-time.png')" data-lb="img" data-src="assets/mobilib-posting-time.png"><img src="assets/mobilib-posting-time.png" alt="Posting time analysis" loading="lazy"></button><div class="caption">Optimal posting windows</div></div>
+      </div>
+
+      <h3 class="sub-title">Channel</h3>
+      <div class="profile-embed">
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@mobilibkku" data-unique-id="mobilibkku" data-embed-type="creator" style="max-width: 780px; min-width: 288px;">
+          <section><a target="_blank" href="https://www.tiktok.com/@mobilibkku?refer=creator_embed">@mobilibkku</a></section>
+        </blockquote>
+      </div>
+
+      <h3 class="sub-title">Responsibilities</h3>
+      <ul class="resp">
+        <li>Analyzed the Business Model Canvas to define value propositions, customer segments, and revenue streams.</li>
+        <li>Studied social media insights and audience behavior, then delivered findings to the content team.</li>
+        <li>Conducted market trend research to identify new revenue channels for the enterprise.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- Kickoff -->
+  <section style="padding-top:0;">
+    <article class="glass project reveal" id="kickoff">
+      <div class="project-head">
+        <p class="eyebrow">Kickoff 2024, iSchool KKU</p>
+        <h2>Head of Marketing</h2>
+        <div class="project-meta">Oct 2024 - Sep 2025</div>
+      </div>
+      <p class="project-summary">Led a nine-member marketing team to build brand engagement strategies for the event.</p>
+
+      <div class="stats">
+        <div class="stat"><strong>173</strong><span>Participants</span></div>
+        <div class="stat"><strong>17,298</strong><span>Media impressions</span></div>
+        <div class="stat"><strong>+46.8%</strong><span>Increase within 30 days</span></div>
+      </div>
+
+      <h3 class="sub-title">Event visuals</h3>
+      <div class="grid">
+        <div class="item"><button class="frame" style="--src:url('assets/kickoff-1.png')" data-lb="img" data-src="assets/kickoff-1.png"><img src="assets/kickoff-1.png" alt="Kickoff 2024 post" loading="lazy"></button><div class="caption">Kickoff 2024 announcement</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/kickoff-2.png')" data-lb="img" data-src="assets/kickoff-2.png"><img src="assets/kickoff-2.png" alt="Kickoff 2024 guest speaker post" loading="lazy"></button><div class="caption">Guest speaker announcement</div></div>
+      </div>
+
+      <h3 class="sub-title">Responsibilities</h3>
+      <ul class="resp">
+        <li>Led a nine-member team to plan and execute brand engagement strategies.</li>
+        <li>Oversaw campaign execution and tracked results across media channels.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- KKU -->
+  <section style="padding-top:0;">
+    <article class="glass project reveal" id="kku">
+      <div class="project-head">
+        <p class="eyebrow">KKU Student Organization</p>
+        <h2>Student Technology Committee</h2>
+        <div class="project-meta">Apr 2023 - Mar 2024</div>
+      </div>
+      <p class="project-summary">Designed graphics and photographed campus activities for the Khon Kaen University student organization.</p>
+
+      <h3 class="sub-title">Graphic design</h3>
+      <div class="grid">
+        <div class="item"><button class="frame" style="--src:url('assets/kku-1.png')" data-lb="img" data-src="assets/kku-1.png"><img src="assets/kku-1.png" alt="KKU graphic" loading="lazy"></button><div class="caption">Campus review campaign</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/kku-2.png')" data-lb="img" data-src="assets/kku-2.png"><img src="assets/kku-2.png" alt="KKU graphic" loading="lazy"></button><div class="caption">No Drone Zone announcement</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/kku-3.png')" data-lb="img" data-src="assets/kku-3.png"><img src="assets/kku-3.png" alt="KKU graphic" loading="lazy"></button><div class="caption">Fireworks permit notice</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/kku-4.jpg')" data-lb="img" data-src="assets/kku-4.jpg"><img src="assets/kku-4.jpg" alt="KKU graphic" loading="lazy"></button><div class="caption">Countdown post, 2 days</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/kku-5.jpg')" data-lb="img" data-src="assets/kku-5.jpg"><img src="assets/kku-5.jpg" alt="KKU graphic" loading="lazy"></button><div class="caption">Countdown post, 7 days</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/kku-6.png')" data-lb="img" data-src="assets/kku-6.png"><img src="assets/kku-6.png" alt="KKU graphic" loading="lazy"></button><div class="caption">Campus announcement</div></div>
+      </div>
+
+      <h3 class="sub-title">Responsibilities</h3>
+      <ul class="resp">
+        <li>Captured photos of university activities and campus events.</li>
+        <li>Designed graphics for student activities and campaigns.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- Huso -->
+  <section style="padding-top:0;">
+    <article class="glass project reveal" id="huso">
+      <div class="project-head">
+        <p class="eyebrow">Huso Photo Club, KKU</p>
+        <h2>Admin and Graphic Designer</h2>
+        <div class="project-meta">Aug 2023 - Apr 2026</div>
+      </div>
+      <p class="project-summary">Designed graphics, managed club communications, and promoted activities for the photography club.</p>
+
+      <h3 class="sub-title">Graphic design</h3>
+      <div class="grid">
+        <div class="item"><button class="frame" style="--src:url('assets/huso-1.png')" data-lb="img" data-src="assets/huso-1.png"><img src="assets/huso-1.png" alt="Huso post" loading="lazy"></button><div class="caption">Club post</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/huso-2.png')" data-lb="img" data-src="assets/huso-2.png"><img src="assets/huso-2.png" alt="Huso post" loading="lazy"></button><div class="caption">Club post</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/huso-3.png')" data-lb="img" data-src="assets/huso-3.png"><img src="assets/huso-3.png" alt="Huso post" loading="lazy"></button><div class="caption">Club post</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/huso-4.png')" data-lb="img" data-src="assets/huso-4.png"><img src="assets/huso-4.png" alt="Huso recruitment" loading="lazy"></button><div class="caption">New member recruitment</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/huso-5.png')" data-lb="img" data-src="assets/huso-5.png"><img src="assets/huso-5.png" alt="Huso recruitment closed" loading="lazy"></button><div class="caption">Recruitment closed</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/huso-6.png')" data-lb="img" data-src="assets/huso-6.png"><img src="assets/huso-6.png" alt="Huso first meeting" loading="lazy"></button><div class="caption">First meeting event</div></div>
+      </div>
+
+      <h3 class="sub-title">Channel</h3>
+      <div class="profile-embed">
+        <a class="link-card" style="min-width:min(300px,100%);" href="https://www.instagram.com/huso_kku_photo/" target="_blank" rel="noopener"><div><b>Instagram huso_kku_photo</b><small>Huso KKU Photo Club</small></div><span>&rarr;</span></a>
+      </div>
+
+      <h3 class="sub-title">Responsibilities</h3>
+      <ul class="resp">
+        <li>Designed graphics for club activities and member recruitment.</li>
+        <li>Managed administrative tasks and promoted club events on social media.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- Coursework -->
+  <section style="padding-top:0;">
+    <article class="glass project reveal" id="coursework">
+      <div class="project-head">
+        <p class="eyebrow">Coursework</p>
+        <h2>Brand Analysis: 8angle</h2>
+        <div class="project-meta">Information Science, Khon Kaen University</div>
+      </div>
+      <p class="project-summary">Class project analyzing the 8angle brand using standard marketing methods, from audience persona to content planning and storyboarding.</p>
+
+      <h3 class="sub-title">Content planning (5W1H)</h3>
+      <div class="grid">
+        <div class="item"><button class="frame" style="--src:url('assets/8a-5w1h.png')" data-lb="img" data-src="assets/8a-5w1h.png"><img src="assets/8a-5w1h.png" alt="5W1H content planning" loading="lazy"></button><div class="caption">5W1H content planning framework</div></div>
+      </div>
+
+      <h3 class="sub-title">Trend research</h3>
+      <div class="grid">
+        <div class="item"><button class="frame" style="--src:url('assets/8a-trends.png')" data-lb="img" data-src="assets/8a-trends.png"><img src="assets/8a-trends.png" alt="Google Trends analysis" loading="lazy"></button><div class="caption">Google Trends keyword analysis</div></div>
+      </div>
+
+      <h3 class="sub-title">Insight mapping</h3>
+      <div class="grid">
+        <div class="item"><button class="frame" style="--src:url('assets/8a-insight-1.png')" data-lb="img" data-src="assets/8a-insight-1.png"><img src="assets/8a-insight-1.png" alt="Data-driven insight" loading="lazy"></button><div class="caption">Data-driven insight, keyword overview</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/8a-insight-2.png')" data-lb="img" data-src="assets/8a-insight-2.png"><img src="assets/8a-insight-2.png" alt="Data-driven insight" loading="lazy"></button><div class="caption">Data-driven insight, topic map</div></div>
+      </div>
+
+      <h3 class="sub-title">Audience persona</h3>
+      <div class="grid">
+        <div class="item"><button class="frame" style="--src:url('assets/8a-persona.png')" data-lb="img" data-src="assets/8a-persona.png"><img src="assets/8a-persona.png" alt="Persona" loading="lazy"></button><div class="caption">Audience persona</div></div>
+      </div>
+
+      <h3 class="sub-title">Storyboards</h3>
+      <div class="grid">
+        <div class="item"><button class="frame" style="--src:url('assets/8a-storyboard-1.png')" data-lb="img" data-src="assets/8a-storyboard-1.png"><img src="assets/8a-storyboard-1.png" alt="Storyboard" loading="lazy"></button><div class="caption">Storyboard, the hook</div></div>
+        <div class="item"><button class="frame" style="--src:url('assets/8a-storyboard-2.png')" data-lb="img" data-src="assets/8a-storyboard-2.png"><img src="assets/8a-storyboard-2.png" alt="Storyboard" loading="lazy"></button><div class="caption">Storyboard, the solution</div></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section style="padding-top:0;">
+    <div class="glass cta-block reveal">
+      <p class="eyebrow">Let's Talk</p>
+      <h2>Open to Marketing Roles</h2>
+      <p>Interested in working together? Reach out through any channel below.</p>
+      <div class="cta-row">
+        <a class="pill primary" href="resume.pdf" target="_blank" rel="noopener">Open Resume</a>
+        <a class="pill primary" href="mailto:wanatsanan.see@gmail.com">Email Me</a>
+        <a class="pill" href="tel:+66656218637">065-621-8637</a>
+        <a class="pill" href="https://www.facebook.com/nu.num.3150" target="_blank" rel="noopener">Facebook</a>
+        <a class="pill" href="https://www.tiktok.com/@wanat.com" target="_blank" rel="noopener">TikTok</a>
+        <a class="pill" href="https://www.instagram.com/lifeatmfec/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Wanatsanan Seemuang (Ja) 2026</footer>
+</div>
+
+<!-- Lightbox popup for images and videos -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="glass lb-box" role="dialog" aria-modal="true">
+    <button class="lb-close" aria-label="Close">&times;</button>
+    <div class="lb-media"></div>
+    <div class="lb-foot">
+      <span id="lb-caption"></span>
+      <a class="pill" id="lb-link" href="#" target="_blank" rel="noopener" style="display:none;">Watch on TikTok &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Reveal on scroll
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Cursor effect on Experience cards only
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.fx').forEach((el) => {
+      el.addEventListener('pointerenter', () => el.classList.add('hot'));
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        el.style.setProperty('--mx', x + 'px');
+        el.style.setProperty('--my', y + 'px');
+        el.style.setProperty('--tx', (-(y / r.height - 0.5) * 6) + 'deg');
+        el.style.setProperty('--ty', ((x / r.width - 0.5) * 6) + 'deg');
+      });
+      el.addEventListener('pointerleave', () => {
+        el.classList.remove('hot');
+        el.style.setProperty('--tx', '0deg');
+        el.style.setProperty('--ty', '0deg');
+      });
+    });
+  }
+
+  // Videos without sound play muted and loop while on screen
+  const autoVideos = document.querySelectorAll('video.auto');
+  const vo = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.play().catch(() => {}); }
+      else { e.target.pause(); }
+    });
+  }, { threshold: 0.4 });
+  autoVideos.forEach((v) => vo.observe(v));
+
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  const lbMedia = lb.querySelector('.lb-media');
+  const lbCaption = document.getElementById('lb-caption');
+  const lbLink = document.getElementById('lb-link');
+  function openLightbox(btn) {
+    lbMedia.innerHTML = '';
+    const src = btn.dataset.src;
+    if (btn.dataset.lb === 'video') {
+      const v = document.createElement('video');
+      v.src = src; v.controls = true; v.autoplay = true; v.loop = true; v.playsInline = true;
+      v.muted = false;
+      lbMedia.appendChild(v);
+      v.play().catch(() => {});
+    } else {
+      const img = document.createElement('img');
+      img.src = src; img.alt = '';
+      lbMedia.appendChild(img);
+    }
+    const cap = btn.closest('.item') ? btn.closest('.item').querySelector('.caption') : null;
+    lbCaption.textContent = cap ? cap.textContent : '';
+    if (btn.dataset.link) {
+      lbLink.href = btn.dataset.link;
+      lbLink.style.display = 'inline-flex';
+    } else {
+      lbLink.style.display = 'none';
+    }
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+  }
+  function closeLightbox() {
+    const v = lbMedia.querySelector('video');
+    if (v) v.pause();
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    lbMedia.innerHTML = '';
+  }
+  document.querySelectorAll('[data-lb]').forEach((b) => b.addEventListener('click', () => openLightbox(b)));
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+  lb.querySelector('.lb-close').addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+<script async src="https://www.tiktok.com/embed.js"></script>
+</body>
+</html>
